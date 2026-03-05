@@ -1,0 +1,73 @@
+[package]
+name = "rust-vue-admin"
+version = "1.0.0"
+edition = "2021"
+description = "Rust 后端管理系统 - gin-vue-admin 的 Rust 实现"
+authors = ["Rust Vue Admin Team"]
+
+[dependencies]
+# Web 框架
+axum = "0.7"
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors", "trace", "fs"] }
+
+# 异步运行时
+tokio = { version = "1", features = ["full"] }
+
+# 数据库
+sqlx = { version = "0.7", features = ["runtime-tokio-rustls", "mysql", "chrono", "uuid"] }
+sea-orm = "0.12"
+
+# 配置管理
+config = "0.14"
+serde = { version = "1.0", features = ["derive"] }
+serde_yaml = "0.9"
+serde_json = "1.0"
+
+# 日志
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+tracing-appender = "0.2"
+
+# JWT
+jsonwebtoken = "9"
+bcrypt = "0.15"
+
+# 权限控制
+casbin = "2"
+
+# 验证码
+captcha = "0.3"
+
+# 工具函数
+uuid = { version = "1.0", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+base64 = "0.21"
+md5 = "0.7"
+sha2 = "0.10"
+hmac = "0.12"
+hex = "0.4"
+rand = "0.8"
+
+# 错误处理
+thiserror = "1.0"
+anyhow = "1.0"
+
+# 异步 traits
+async-trait = "0.1"
+
+[dev-dependencies]
+mockall = "0.12"
+
+[lib]
+name = "rust_vue_admin"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rust-vue-admin"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

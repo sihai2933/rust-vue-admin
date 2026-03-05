@@ -1,0 +1,13 @@
+# Casbin 权限策略
+# 格式: p = 角色, 路径, 方法
+
+# 管理员拥有所有权限
+p, admin, /api/v1/*, *
+p, admin, /api/v1/user, GET
+p, admin, /api/v1/user, POST
+p, admin, /api/v1/user, PUT
+p, admin, /api/v1/user, DELETE
+
+# 普通用户权限
+p, user, /api/v1/user/info, GET
+p, user, /api/v1/menu/tree, GET
